@@ -1,0 +1,2143 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>จดทะเบียนบริษัท — บริการครบวงจร รวดเร็ว เชื่อถือได้</title>
+<style>
+  /* ===== DESIGN TOKENS ===== */
+  :root {
+    --ink:       #0d0d0d;
+    --ink-2:     #1a1a1a;
+    --gold:      #c9a84c;
+    --gold-lt:   #e2c47a;
+    --gold-dk:   #9b7a2a;
+    --cream:     #f7f4ee;
+    --cream-2:   #ede9e0;
+    --white:     #ffffff;
+    --muted:     #6b6456;
+    --border:    rgba(201,168,76,0.25);
+
+    --f-display: 'Georgia', 'Times New Roman', serif;
+    --f-body:    -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+
+    --step--1:  clamp(0.75rem, 2vw, 0.875rem);
+    --step-0:   clamp(0.9375rem, 2.5vw, 1rem);
+    --step-1:   clamp(1.125rem, 3vw, 1.25rem);
+    --step-2:   clamp(1.35rem, 4vw, 1.75rem);
+    --step-3:   clamp(1.75rem, 5vw, 2.5rem);
+    --step-4:   clamp(2.25rem, 6vw, 3.5rem);
+    --step-5:   clamp(3rem, 8vw, 5.5rem);
+
+    --space-xs:  0.5rem;
+    --space-s:   1rem;
+    --space-m:   1.5rem;
+    --space-l:   2.5rem;
+    --space-xl:  4rem;
+    --space-2xl: 7rem;
+
+    --radius: 2px;
+    --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+  }
+
+  /* ===== RESET ===== */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  img { display: block; max-width: 100%; }
+  a { color: inherit; text-decoration: none; }
+  ul { list-style: none; }
+  button { border: none; background: none; cursor: pointer; font: inherit; }
+
+  /* ===== BASE ===== */
+  body {
+    font-family: var(--f-body);
+    font-size: var(--step-0);
+    line-height: 1.65;
+    color: var(--ink);
+    background: var(--cream);
+    overflow-x: hidden;
+  }
+
+  /* ===== UTILITY ===== */
+  .container {
+    width: min(1200px, 100% - 3rem);
+    margin-inline: auto;
+  }
+  .container--narrow { width: min(800px, 100% - 3rem); margin-inline: auto; }
+  .eyebrow {
+    font-size: var(--step--1);
+    font-family: var(--f-body);
+    font-weight: 600;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--gold);
+  }
+  .gold-line {
+    display: block;
+    width: 48px;
+    height: 2px;
+    background: var(--gold);
+    margin-block: var(--space-m);
+  }
+  .gold-line--center { margin-inline: auto; }
+
+  /* ===== NAVIGATION ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 0;
+    transition: background var(--transition), padding var(--transition), box-shadow var(--transition);
+  }
+  nav.scrolled {
+    background: rgba(13,13,13,0.97);
+    padding: 0.85rem 0;
+    box-shadow: 0 1px 0 var(--border);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .nav-logo {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .nav-logo-main {
+    font-family: var(--f-display);
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+    line-height: 1;
+  }
+  .nav-logo-sub {
+    font-size: 0.65rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-top: 2px;
+  }
+  .nav-links {
+    display: flex;
+    gap: var(--space-l);
+    align-items: center;
+  }
+  .nav-links a {
+    font-size: 0.8125rem;
+    letter-spacing: 0.08em;
+    color: rgba(255,255,255,0.75);
+    transition: color var(--transition);
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    font-size: 0.8125rem !important;
+    letter-spacing: 0.1em !important;
+    color: var(--gold) !important;
+    border: 1px solid var(--gold);
+    padding: 0.45rem 1.1rem;
+    border-radius: var(--radius);
+    transition: background var(--transition), color var(--transition) !important;
+  }
+  .nav-cta:hover { background: var(--gold) !important; color: var(--ink) !important; }
+
+  .nav-hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+  .nav-hamburger span {
+    display: block;
+    width: 22px;
+    height: 1.5px;
+    background: var(--white);
+    transition: var(--transition);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100svh;
+    background: var(--ink);
+    position: relative;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background-image: url('https://picsum.photos/seed/bangkok-skyline-night/1600/900');
+    background-size: cover;
+    background-position: center 30%;
+    opacity: 0.2;
+    filter: grayscale(60%);
+  }
+
+  .hero-grid-overlay {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(201,168,76,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(201,168,76,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+  }
+
+  .hero-gradient {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      160deg,
+      rgba(13,13,13,0.6) 0%,
+      rgba(13,13,13,0.85) 50%,
+      rgba(13,13,13,0.98) 100%
+    );
+  }
+
+  .hero-content {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    padding-top: 9rem;
+    padding-bottom: var(--space-2xl);
+  }
+
+  .hero-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    align-items: end;
+  }
+
+  .hero-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(201,168,76,0.12);
+    border: 1px solid var(--border);
+    padding: 0.35rem 1rem;
+    border-radius: 100px;
+    margin-bottom: var(--space-m);
+  }
+  .hero-tag-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--gold);
+  }
+  .hero-tag-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold-lt);
+    font-weight: 500;
+  }
+
+  .hero-headline {
+    font-family: var(--f-display);
+    font-size: var(--step-5);
+    font-weight: 700;
+    line-height: 1.05;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    margin-bottom: var(--space-m);
+  }
+  .hero-headline em {
+    font-style: italic;
+    color: var(--gold-lt);
+  }
+
+  .hero-sub {
+    font-size: var(--step-1);
+    color: rgba(255,255,255,0.6);
+    line-height: 1.7;
+    max-width: 540px;
+    margin-bottom: var(--space-l);
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: var(--space-s);
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 700;
+    font-size: 0.875rem;
+    letter-spacing: 0.06em;
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius);
+    transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+    box-shadow: 0 4px 24px rgba(201,168,76,0.3);
+  }
+  .btn-primary:hover {
+    background: var(--gold-lt);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(201,168,76,0.4);
+  }
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid rgba(255,255,255,0.25);
+    color: rgba(255,255,255,0.85);
+    font-weight: 500;
+    font-size: 0.875rem;
+    letter-spacing: 0.04em;
+    padding: 0.9rem 2rem;
+    border-radius: var(--radius);
+    transition: border-color var(--transition), color var(--transition), background var(--transition);
+  }
+  .btn-secondary:hover {
+    border-color: rgba(255,255,255,0.6);
+    color: var(--white);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: var(--space-l);
+    flex-wrap: wrap;
+  }
+  .hero-stat {
+    text-align: left;
+  }
+  .hero-stat-num {
+    font-family: var(--f-display);
+    font-size: var(--step-3);
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .hero-stat-label {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.45);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 0.25rem;
+    display: block;
+  }
+
+  .hero-scroll {
+    position: relative;
+    padding-bottom: var(--space-l);
+    display: flex;
+    justify-content: center;
+  }
+  .hero-scroll-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.4;
+    animation: scrollPulse 2.5s ease-in-out infinite;
+  }
+  .hero-scroll-text {
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--white);
+  }
+  .hero-scroll-line {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, var(--white), transparent);
+  }
+  @keyframes scrollPulse {
+    0%, 100% { opacity: 0.4; transform: translateY(0); }
+    50%       { opacity: 0.7; transform: translateY(6px); }
+  }
+
+  /* ===== TRUST STRIP ===== */
+  .trust-strip {
+    background: var(--ink-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: var(--space-m) 0;
+  }
+  .trust-strip-inner {
+    display: flex;
+    align-items: center;
+    gap: var(--space-l);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .trust-strip-inner::-webkit-scrollbar { display: none; }
+  .trust-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex-shrink: 0;
+    color: rgba(255,255,255,0.5);
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+  }
+  .trust-item svg { color: var(--gold); flex-shrink: 0; }
+  .trust-divider { width: 1px; height: 20px; background: var(--border); flex-shrink: 0; }
+
+  /* ===== INTRO MARQUEE ===== */
+  .marquee-section {
+    background: var(--gold);
+    padding: var(--space-s) 0;
+    overflow: hidden;
+  }
+  .marquee-track {
+    display: flex;
+    gap: var(--space-xl);
+    animation: marqueeScroll 20s linear infinite;
+    white-space: nowrap;
+  }
+  .marquee-track:hover { animation-play-state: paused; }
+  .marquee-item {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--ink);
+    flex-shrink: 0;
+  }
+  .marquee-dot { width: 5px; height: 5px; border-radius: 50%; background: rgba(13,13,13,0.4); flex-shrink: 0; }
+  @keyframes marqueeScroll {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+  }
+
+  /* ===== ABOUT / EDITORIAL ===== */
+  .editorial {
+    padding: var(--space-2xl) 0;
+    background: var(--cream);
+  }
+  .editorial-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    align-items: center;
+  }
+  .editorial-image-wrap {
+    position: relative;
+  }
+  .editorial-image {
+    width: 100%;
+    aspect-ratio: 4/3;
+    object-fit: cover;
+    border-radius: var(--radius);
+    display: block;
+  }
+  .editorial-image-badge {
+    position: absolute;
+    bottom: -1.5rem;
+    right: -1rem;
+    background: var(--ink);
+    color: var(--white);
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+  }
+  .editorial-image-badge-num {
+    font-family: var(--f-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1;
+    display: block;
+  }
+  .editorial-image-badge-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-top: 0.2rem;
+    display: block;
+  }
+  .editorial-text { padding-block: var(--space-s); }
+  .editorial-heading {
+    font-family: var(--f-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin-bottom: var(--space-m);
+  }
+  .editorial-heading span { color: var(--gold-dk); font-style: italic; }
+  .editorial-body {
+    color: var(--muted);
+    line-height: 1.75;
+    margin-bottom: var(--space-m);
+  }
+  .editorial-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    margin-bottom: var(--space-l);
+  }
+  .editorial-list-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--ink-2);
+  }
+  .editorial-list-icon {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  /* ===== SERVICES ===== */
+  .services {
+    padding: var(--space-2xl) 0;
+    background: var(--ink);
+    position: relative;
+    overflow: hidden;
+  }
+  .services::before {
+    content: '';
+    position: absolute;
+    top: -200px; right: -200px;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,168,76,0.06) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .services-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+  .services-title {
+    font-family: var(--f-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: var(--space-s);
+  }
+  .services-title em { font-style: italic; color: var(--gold-lt); }
+  .services-sub {
+    color: rgba(255,255,255,0.5);
+    max-width: 500px;
+    margin-inline: auto;
+    font-size: var(--step-0);
+  }
+  .services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .service-card {
+    background: var(--ink-2);
+    padding: var(--space-l);
+    transition: background var(--transition);
+    position: relative;
+    overflow: hidden;
+  }
+  .service-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, rgba(201,168,76,0.08) 0%, transparent 60%);
+    opacity: 0;
+    transition: opacity var(--transition);
+  }
+  .service-card:hover { background: #232323; }
+  .service-card:hover::before { opacity: 1; }
+  .service-number {
+    font-family: var(--f-display);
+    font-size: 0.75rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    margin-bottom: var(--space-m);
+    display: block;
+  }
+  .service-icon {
+    width: 48px;
+    height: 48px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: var(--space-m);
+    background: rgba(201,168,76,0.08);
+  }
+  .service-icon svg { color: var(--gold); }
+  .service-name {
+    font-family: var(--f-display);
+    font-size: var(--step-2);
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: var(--space-xs);
+    line-height: 1.2;
+  }
+  .service-desc {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    margin-bottom: var(--space-m);
+  }
+  .service-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .service-tag {
+    font-size: 0.7rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    color: rgba(255,255,255,0.4);
+    border-radius: 100px;
+  }
+
+  /* ===== PROCESS ===== */
+  .process {
+    padding: var(--space-2xl) 0;
+    background: var(--cream-2);
+  }
+  .process-header {
+    margin-bottom: var(--space-xl);
+  }
+  .process-heading {
+    font-family: var(--f-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: var(--space-xs);
+  }
+  .process-steps {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .process-step {
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: var(--space-m);
+    position: relative;
+    padding-bottom: var(--space-l);
+  }
+  .process-step:last-child { padding-bottom: 0; }
+  .process-step-left {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0;
+  }
+  .process-step-circle {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--f-display);
+    font-size: 1rem;
+    font-weight: 700;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .process-step-line {
+    width: 1px;
+    flex: 1;
+    background: rgba(13,13,13,0.15);
+    min-height: 2rem;
+  }
+  .process-step:last-child .process-step-line { display: none; }
+  .process-step-body { padding-top: 0.75rem; }
+  .process-step-title {
+    font-size: var(--step-1);
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 0.4rem;
+    font-family: var(--f-display);
+  }
+  .process-step-desc {
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+  .process-step-duration {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--gold-dk);
+    font-weight: 600;
+    margin-top: 0.5rem;
+  }
+  .process-image {
+    width: 100%;
+    aspect-ratio: 16/9;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-top: var(--space-xl);
+  }
+
+  /* ===== PRICING ===== */
+  .pricing {
+    padding: var(--space-2xl) 0;
+    background: var(--ink);
+  }
+  .pricing-header {
+    text-align: center;
+    margin-bottom: var(--space-xl);
+  }
+  .pricing-title {
+    font-family: var(--f-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: var(--space-xs);
+  }
+  .pricing-sub {
+    color: rgba(255,255,255,0.5);
+    font-size: var(--step-0);
+    max-width: 480px;
+    margin-inline: auto;
+  }
+  .pricing-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-s);
+  }
+  .pricing-card {
+    background: var(--ink-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: var(--space-l);
+    position: relative;
+    transition: border-color var(--transition), transform var(--transition);
+  }
+  .pricing-card:hover {
+    border-color: rgba(201,168,76,0.5);
+    transform: translateY(-3px);
+  }
+  .pricing-card--featured {
+    background: linear-gradient(135deg, #1c1a14 0%, #1a1810 100%);
+    border-color: var(--gold);
+  }
+  .pricing-card--featured:hover { border-color: var(--gold-lt); }
+  .pricing-badge {
+    position: absolute;
+    top: -12px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--gold);
+    color: var(--ink);
+    font-size: 0.65rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.9rem;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .pricing-plan {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: var(--space-s);
+    display: block;
+  }
+  .pricing-price {
+    display: flex;
+    align-items: baseline;
+    gap: 0.25rem;
+    margin-bottom: var(--space-m);
+  }
+  .pricing-price-num {
+    font-family: var(--f-display);
+    font-size: clamp(2rem, 6vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+  .pricing-price-unit {
+    font-size: 0.85rem;
+    color: rgba(255,255,255,0.4);
+    align-self: flex-end;
+    padding-bottom: 0.2rem;
+  }
+  .pricing-desc {
+    color: rgba(255,255,255,0.45);
+    font-size: 0.875rem;
+    margin-bottom: var(--space-m);
+    line-height: 1.5;
+  }
+  .pricing-divider {
+    height: 1px;
+    background: var(--border);
+    margin-bottom: var(--space-m);
+  }
+  .pricing-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    margin-bottom: var(--space-l);
+  }
+  .pricing-feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.875rem;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.4;
+  }
+  .pricing-check {
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: rgba(201,168,76,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .pricing-check svg { color: var(--gold); }
+  .btn-pricing {
+    display: block;
+    text-align: center;
+    width: 100%;
+    padding: 0.85rem;
+    border-radius: var(--radius);
+    font-weight: 600;
+    font-size: 0.875rem;
+    letter-spacing: 0.05em;
+    transition: background var(--transition), color var(--transition), border-color var(--transition);
+  }
+  .btn-pricing--outline {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.7);
+  }
+  .btn-pricing--outline:hover {
+    border-color: var(--gold);
+    color: var(--gold);
+  }
+  .btn-pricing--gold {
+    background: var(--gold);
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .btn-pricing--gold:hover { background: var(--gold-lt); }
+
+  /* ===== TESTIMONIALS ===== */
+  .testimonials {
+    padding: var(--space-2xl) 0;
+    background: var(--cream);
+  }
+  .testimonials-header {
+    margin-bottom: var(--space-xl);
+  }
+  .testimonials-title {
+    font-family: var(--f-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .testimonials-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-m);
+  }
+  .testimonial-card {
+    background: var(--white);
+    border: 1px solid rgba(13,13,13,0.08);
+    border-radius: 4px;
+    padding: var(--space-l);
+    position: relative;
+    transition: box-shadow var(--transition);
+  }
+  .testimonial-card:hover {
+    box-shadow: 0 8px 40px rgba(13,13,13,0.1);
+  }
+  .testimonial-quote-icon {
+    font-family: var(--f-display);
+    font-size: 4rem;
+    line-height: 0.5;
+    color: var(--gold);
+    opacity: 0.4;
+    margin-bottom: var(--space-s);
+    display: block;
+  }
+  .testimonial-text {
+    font-size: 0.9375rem;
+    line-height: 1.75;
+    color: var(--ink-2);
+    margin-bottom: var(--space-m);
+    font-style: italic;
+  }
+  .testimonial-author {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+  }
+  .testimonial-avatar {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+    background: var(--cream-2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--gold-dk);
+    overflow: hidden;
+  }
+  .testimonial-author-info { flex: 1; }
+  .testimonial-name {
+    font-weight: 700;
+    font-size: 0.9rem;
+    color: var(--ink);
+    display: block;
+  }
+  .testimonial-role {
+    font-size: 0.775rem;
+    color: var(--muted);
+    display: block;
+    margin-top: 1px;
+  }
+  .testimonial-stars {
+    display: flex;
+    gap: 2px;
+    color: var(--gold);
+    font-size: 0.75rem;
+    margin-bottom: var(--space-s);
+  }
+
+  /* ===== FAQ ===== */
+  .faq {
+    padding: var(--space-2xl) 0;
+    background: var(--cream-2);
+  }
+  .faq-header {
+    margin-bottom: var(--space-xl);
+  }
+  .faq-title {
+    font-family: var(--f-display);
+    font-size: var(--step-4);
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border-top: 1px solid rgba(13,13,13,0.12);
+  }
+  .faq-item {
+    border-bottom: 1px solid rgba(13,13,13,0.12);
+    overflow: hidden;
+  }
+  .faq-question {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    width: 100%;
+    padding: var(--space-m) 0;
+    text-align: left;
+    font-size: var(--step-0);
+    font-weight: 600;
+    color: var(--ink);
+    cursor: pointer;
+    transition: color var(--transition);
+  }
+  .faq-question:hover { color: var(--gold-dk); }
+  .faq-icon {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    border: 1px solid rgba(13,13,13,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background var(--transition), border-color var(--transition), transform var(--transition);
+  }
+  .faq-item.open .faq-icon {
+    background: var(--gold);
+    border-color: var(--gold);
+    transform: rotate(45deg);
+  }
+  .faq-icon svg { transition: color var(--transition); }
+  .faq-item.open .faq-icon svg { color: var(--ink); }
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s cubic-bezier(0.4,0,0.2,1);
+  }
+  .faq-answer-inner {
+    padding-bottom: var(--space-m);
+    color: var(--muted);
+    font-size: 0.9375rem;
+    line-height: 1.75;
+  }
+
+  /* ===== CTA SECTION ===== */
+  .cta-section {
+    padding: var(--space-2xl) 0;
+    background: var(--ink);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url('https://picsum.photos/seed/luxury-office-dark/1400/700');
+    background-size: cover;
+    background-position: center;
+    opacity: 0.08;
+    filter: grayscale(100%);
+  }
+  .cta-section::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(201,168,76,0.08) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-inner { position: relative; z-index: 1; }
+  .cta-kicker {
+    display: inline-block;
+    font-size: 0.7rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 600;
+    margin-bottom: var(--space-m);
+  }
+  .cta-headline {
+    font-family: var(--f-display);
+    font-size: var(--step-5);
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    margin-bottom: var(--space-m);
+  }
+  .cta-headline em { font-style: italic; color: var(--gold-lt); }
+  .cta-body {
+    color: rgba(255,255,255,0.55);
+    font-size: var(--step-1);
+    max-width: 500px;
+    margin: 0 auto var(--space-l);
+    line-height: 1.65;
+  }
+  .cta-form {
+    display: flex;
+    gap: var(--space-xs);
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 460px;
+    margin: 0 auto var(--space-m);
+  }
+  .cta-input {
+    flex: 1;
+    min-width: 200px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--white);
+    font-size: 0.9rem;
+    padding: 0.85rem 1.1rem;
+    border-radius: var(--radius);
+    outline: none;
+    transition: border-color var(--transition);
+    font-family: var(--f-body);
+  }
+  .cta-input::placeholder { color: rgba(255,255,255,0.3); }
+  .cta-input:focus { border-color: var(--gold); }
+  .cta-note {
+    font-size: 0.75rem;
+    color: rgba(255,255,255,0.3);
+    letter-spacing: 0.04em;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #080808;
+    border-top: 1px solid var(--border);
+    padding: var(--space-xl) 0 var(--space-l);
+  }
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--space-xl);
+    margin-bottom: var(--space-xl);
+  }
+  .footer-brand-name {
+    font-family: var(--f-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--white);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+  .footer-brand-sub {
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--gold);
+    display: block;
+    margin-bottom: var(--space-s);
+  }
+  .footer-tagline {
+    color: rgba(255,255,255,0.35);
+    font-size: 0.875rem;
+    line-height: 1.65;
+    max-width: 280px;
+    margin-bottom: var(--space-m);
+  }
+  .footer-contact {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+  .footer-contact-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: rgba(255,255,255,0.45);
+    font-size: 0.85rem;
+  }
+  .footer-contact-item svg { color: var(--gold); flex-shrink: 0; }
+  .footer-col-title {
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.3);
+    font-weight: 600;
+    margin-bottom: var(--space-m);
+    display: block;
+  }
+  .footer-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+  .footer-links a {
+    color: rgba(255,255,255,0.5);
+    font-size: 0.875rem;
+    transition: color var(--transition);
+  }
+  .footer-links a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.06);
+    padding-top: var(--space-m);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xs);
+    align-items: center;
+    text-align: center;
+  }
+  .footer-copy {
+    color: rgba(255,255,255,0.2);
+    font-size: 0.775rem;
+    letter-spacing: 0.04em;
+  }
+  .footer-legal {
+    display: flex;
+    gap: var(--space-m);
+  }
+  .footer-legal a {
+    color: rgba(255,255,255,0.2);
+    font-size: 0.75rem;
+    transition: color var(--transition);
+  }
+  .footer-legal a:hover { color: rgba(255,255,255,0.5); }
+
+  /* ===== RESPONSIVE — 768px ===== */
+  @media (min-width: 768px) {
+    .nav-links { display: flex; }
+    .nav-hamburger { display: none; }
+
+    .hero-layout {
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+    .hero-stats {
+      justify-content: flex-end;
+      flex-direction: column;
+      align-items: flex-end;
+      text-align: right;
+    }
+
+    .editorial-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+    .editorial-image-badge {
+      right: -1.5rem;
+    }
+
+    .services-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .process-header {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .pricing-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .testimonials-grid {
+      grid-template-columns: 1fr 1fr;
+    }
+
+    .footer-grid {
+      grid-template-columns: 2fr 1fr 1fr;
+    }
+    .footer-bottom {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: left;
+    }
+  }
+
+  /* ===== RESPONSIVE — 1024px ===== */
+  @media (min-width: 1024px) {
+    .services-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .testimonials-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .footer-grid {
+      grid-template-columns: 2.5fr 1fr 1fr 1fr;
+    }
+  }
+
+  /* ===== MOBILE NAV ===== */
+  @media (max-width: 767px) {
+    .nav-links {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(13,13,13,0.98);
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-l);
+      z-index: 99;
+    }
+    .nav-links.open { display: flex; }
+    .nav-links a { font-size: 1.2rem !important; }
+    .nav-hamburger { display: flex; z-index: 101; position: relative; }
+    .nav-hamburger.open span:nth-child(1) { transform: rotate(45deg) translate(4px, 4px); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; }
+    .nav-hamburger.open span:nth-child(3) { transform: rotate(-45deg) translate(4px, -4px); }
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.4,0,0.2,1), transform 0.65s cubic-bezier(0.4,0,0.2,1);
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="mainNav">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo" aria-label="หน้าแรก">
+        <span class="nav-logo-main">จดทะเบียนบริษัท</span>
+        <span class="nav-logo-sub">Professional Services</span>
+      </a>
+      <ul class="nav-links" id="navLinks" role="list">
+        <li><a href="#services">บริการ</a></li>
+        <li><a href="#process">ขั้นตอน</a></li>
+        <li><a href="#pricing">ราคา</a></li>
+        <li><a href="#testimonials">รีวิว</a></li>
+        <li><a href="#contact" class="nav-cta">ติดต่อเรา</a></li>
+      </ul>
+      <button class="nav-hamburger" id="navToggle" aria-label="เปิดเมนู" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" aria-label="Hero Section">
+  <div class="hero-bg" role="presentation"></div>
+  <div class="hero-grid-overlay" role="presentation"></div>
+  <div class="hero-gradient" role="presentation"></div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-layout">
+        <!-- LEFT: Copy -->
+        <div class="hero-copy">
+          <div class="hero-tag">
+            <span class="hero-tag-dot"></span>
+            <span class="hero-tag-text">ดำเนินการโดยทีมผู้เชี่ยวชาญ</span>
+          </div>
+          <h1 class="hero-headline">
+            เริ่มต้น<br>
+            ธุรกิจ<br>
+            <em>ได้เลย วันนี้</em>
+          </h1>
+          <p class="hero-sub">
+            บริการจดทะเบียนบริษัทครบวงจร รวดเร็ว ถูกต้อง
+            ดำเนินการโดยทีมกฎหมายและบัญชีมืออาชีพ
+            ลูกค้ากว่า 3,500 รายไว้วางใจเรา
+          </p>
+          <div class="hero-actions">
+            <a href="#contact" class="btn-primary">
+              เริ่มจดทะเบียนเลย
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#process" class="btn-secondary">ดูขั้นตอน</a>
+          </div>
+        </div>
+        <!-- RIGHT: Stats -->
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <span class="hero-stat-num">3,500+</span>
+            <span class="hero-stat-label">บริษัทที่จดทะเบียนแล้ว</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">3 วัน</span>
+            <span class="hero-stat-label">เสร็จพร้อมใช้งาน</span>
+          </div>
+          <div class="hero-stat">
+            <span class="hero-stat-num">10+ ปี</span>
+            <span class="hero-stat-label">ประสบการณ์</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="hero-scroll-inner" aria-hidden="true">
+      <span class="hero-scroll-text">เลื่อนลง</span>
+      <span class="hero-scroll-line"></span>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip" aria-label="ใบรับรองและรางวัล">
+  <div class="container">
+    <div class="trust-strip-inner">
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        ได้รับการรับรองจากกรมพัฒนาธุรกิจการค้า
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+        ผู้ตรวจสอบบัญชีรับอนุญาต (CPA)
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+        ทนายความจดทะเบียน
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        บริษัทจดทะเบียนในประเทศไทย
+      </div>
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.68 13.6 19.79 19.79 0 0 1 1.6 4.9 2 2 0 0 1 3.54 2.72h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.88-.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.35 17.35z"/></svg>
+        พร้อมให้คำปรึกษา 7 วัน
+      </div>
+      <!-- Duplicate for scroll -->
+      <div class="trust-divider"></div>
+      <div class="trust-item">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        ได้รับการรับรองจากกรมพัฒนาธุรกิจการค้า
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-section" aria-hidden="true">
+  <div class="marquee-track" id="marqueeTrack">
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียนบริษัท</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียนห้างหุ้นส่วน</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>เปิดบัญชีธนาคาร</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียน VAT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียนเครื่องหมายการค้า</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>บัญชีรายเดือน</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ยื่นภาษีนิติบุคคล</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ขอใบอนุญาตธุรกิจ</span>
+    <!-- duplicate -->
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียนบริษัท</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียนห้างหุ้นส่วน</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>เปิดบัญชีธนาคาร</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียน VAT</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>จดทะเบียนเครื่องหมายการค้า</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>บัญชีรายเดือน</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ยื่นภาษีนิติบุคคล</span>
+    <span class="marquee-item"><span class="marquee-dot"></span>ขอใบอนุญาตธุรกิจ</span>
+  </div>
+</div>
+
+<!-- EDITORIAL / ABOUT -->
+<section class="editorial" id="about">
+  <div class="container">
+    <div class="editorial-grid">
+      <!-- Image -->
+      <div class="editorial-image-wrap reveal">
+        <img
+          src="https://picsum.photos/seed/thai-business-office/800/600"
+          alt="ทีมงานมืออาชีพของเรา"
+          class="editorial-image"
+          loading="lazy"
+        />
+        <div class="editorial-image-badge">
+          <span class="editorial-image-badge-num">10+</span>
+          <span class="editorial-image-badge-label">ปีแห่งความไว้วางใจ</span>
+        </div>
+      </div>
+      <!-- Text -->
+      <div class="editorial-text reveal">
+        <span class="eyebrow">เกี่ยวกับเรา</span>
+        <span class="gold-line"></span>
+        <h2 class="editorial-heading">
+          เราทำให้การ<br>
+          <span>เริ่มธุรกิจ</span><br>
+          เป็นเรื่องง่าย
+        </h2>
+        <p class="editorial-body">
+          ด้วยประสบการณ์กว่า 10 ปีในการให้บริการจดทะเบียนธุรกิจและงานด้านกฎหมายธุรกิจ
+          เราเข้าใจดีว่าผู้ประกอบการต้องการความรวดเร็ว ความถูกต้อง
+          และพันธมิตรที่ไว้วางใจได้ในทุกขั้นตอน
+        </p>
+        <ul class="editorial-list">
+          <li class="editorial-list-item">
+            <span class="editorial-list-icon">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+            </span>
+            ทีมนักกฎหมายและนักบัญชีที่มีใบอนุญาตและประสบการณ์จริง
+          </li>
+          <li class="editorial-list-item">
+            <span class="editorial-list-icon">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+            </span>
+            ดำเนินงานตรงต่อเวลา ไม่ให้ลูกค้ารอนาน
+          </li>
+          <li class="editorial-list-item">
+            <span class="editorial-list-icon">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+            </span>
+            ราคาโปร่งใส ไม่มีค่าใช้จ่ายซ่อนเร้น
+          </li>
+          <li class="editorial-list-item">
+            <span class="editorial-list-icon">
+              <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#c9a84c" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg>
+            </span>
+            บริการหลังจดทะเบียน ดูแลต่อเนื่องระยะยาว
+          </li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="display:inline-flex;">
+          ปรึกษาฟรี ไม่มีค่าใช้จ่าย
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <div class="container">
+    <div class="services-header reveal">
+      <span class="eyebrow">บริการของเรา</span>
+      <span class="gold-line gold-line--center"></span>
+      <h2 class="services-title">ครบ ครอบคลุม<br><em>ทุกขั้นตอนธุรกิจ</em></h2>
+      <p class="services-sub">ตั้งแต่วันแรกจนถึงการดำเนินงานระยะยาว เราพร้อมดูแลทุกด้าน</p>
+    </div>
+    <div class="services-grid reveal">
+
+      <div class="service-card">
+        <span class="service-number">01</span>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3 class="service-name">จดทะเบียนบริษัท</h3>
+        <p class="service-desc">
+          จัดเตรียมเอกสาร จองชื่อ และดำเนินการจดทะเบียนกับกรมพัฒนาธุรกิจการค้า
+          ครบทุกประเภทธุรกิจ
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">บริษัทจำกัด</span>
+          <span class="service-tag">ห้างหุ้นส่วน</span>
+          <span class="service-tag">บุคคลธรรมดา</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">02</span>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="service-name">จดทะเบียน VAT</h3>
+        <p class="service-desc">
+          ขึ้นทะเบียนภาษีมูลค่าเพิ่ม (VAT) กับกรมสรรพากร พร้อมรับใบทะเบียนภาษีมูลค่าเพิ่ม
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">ภ.พ.01</span>
+          <span class="service-tag">สรรพากร</span>
+          <span class="service-tag">ใบกำกับภาษี</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">03</span>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <h3 class="service-name">บัญชีรายเดือน</h3>
+        <p class="service-desc">
+          จัดทำบัญชีรายรับรายจ่าย ปิดงบการเงิน และยื่นภาษีประจำเดือน
+          ครบถ้วนตามกฎหมาย
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">ภ.พ.30</span>
+          <span class="service-tag">งบการเงิน</span>
+          <span class="service-tag">ยื่นรายเดือน</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">04</span>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3 class="service-name">ทะเบียนพนักงาน</h3>
+        <p class="service-desc">
+          ขึ้นทะเบียนประกันสังคม จัดทำสัญญาจ้างงาน และบริหารเงินเดือน
+          สำหรับนายจ้างและลูกจ้าง
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">ประกันสังคม</span>
+          <span class="service-tag">เงินเดือน</span>
+          <span class="service-tag">สัญญาจ้าง</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">05</span>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <h3 class="service-name">ใบอนุญาตธุรกิจ</h3>
+        <p class="service-desc">
+          ขอใบอนุญาตพิเศษสำหรับธุรกิจเฉพาะ เช่น อาหาร ยา ก่อสร้าง
+          และธุรกิจเกี่ยวกับต่างชาติ
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">อย.</span>
+          <span class="service-tag">ก.ส.น.</span>
+          <span class="service-tag">Foreign Business</span>
+        </div>
+      </div>
+
+      <div class="service-card">
+        <span class="service-number">06</span>
+        <div class="service-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="service-name">ยื่นภาษีประจำปี</h3>
+        <p class="service-desc">
+          จัดทำและยื่นแบบภาษีนิติบุคคลประจำปี พร้อมวางแผนภาษีอย่างถูกต้องตามกฎหมาย
+        </p>
+        <div class="service-tags">
+          <span class="service-tag">ภ.ง.ด.50</span>
+          <span class="service-tag">งบดุล</span>
+          <span class="service-tag">ภาษีนิติบุคคล</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="process-header">
+      <div class="reveal">
+        <span class="eyebrow">วิธีการทำงาน</span>
+        <span class="gold-line"></span>
+        <h2 class="process-heading">เสร็จภายใน<br>3 วันทำการ</h2>
+      </div>
+      <div class="reveal">
+        <p style="color: var(--muted); line-height: 1.75; font-size: 0.9375rem;">
+          เราออกแบบกระบวนการทำงานให้กระชับและมีประสิทธิภาพสูงสุด
+          ลูกค้าไม่ต้องเสียเวลาไปติดต่อหน่วยงานราชการด้วยตัวเอง
+          เราดูแลทุกอย่างแทนคุณตั้งแต่ต้นจนจบ
+        </p>
+      </div>
+    </div>
+    <div class="process-steps reveal">
+      <div class="process-step">
+        <div class="process-step-left">
+          <div class="process-step-circle">1</div>
+          <div class="process-step-line"></div>
+        </div>
+        <div class="process-step-body">
+          <h3 class="process-step-title">ปรึกษาและวางแผน</h3>
+          <p class="process-step-desc">
+            พูดคุยกับทีมงานเพื่อกำหนดรูปแบบธุรกิจที่เหมาะสม
+            เลือกประเภทนิติบุคคล วัตถุประสงค์ และโครงสร้างผู้ถือหุ้น
+          </p>
+          <span class="process-step-duration">วันที่ 1 — ฟรี ไม่มีค่าใช้จ่าย</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-left">
+          <div class="process-step-circle">2</div>
+          <div class="process-step-line"></div>
+        </div>
+        <div class="process-step-body">
+          <h3 class="process-step-title">จัดเตรียมเอกสาร</h3>
+          <p class="process-step-desc">
+            ทีมงานจัดทำเอกสารทั้งหมด ลูกค้าเพียงแค่ส่งสำเนาบัตรประชาชน
+            และลงลายมือชื่อที่เราจัดเตรียมไว้ให้
+          </p>
+          <span class="process-step-duration">วันที่ 1–2</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-left">
+          <div class="process-step-circle">3</div>
+          <div class="process-step-line"></div>
+        </div>
+        <div class="process-step-body">
+          <h3 class="process-step-title">ยื่นจดทะเบียน</h3>
+          <p class="process-step-desc">
+            เราดำเนินการยื่นเอกสารต่อกรมพัฒนาธุรกิจการค้า
+            และติดตามความคืบหน้าแทนคุณทุกขั้นตอน
+          </p>
+          <span class="process-step-duration">วันที่ 2–3</span>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-left">
+          <div class="process-step-circle">4</div>
+          <div class="process-step-line"></div>
+        </div>
+        <div class="process-step-body">
+          <h3 class="process-step-title">รับหนังสือรับรองบริษัท</h3>
+          <p class="process-step-desc">
+            รับหนังสือรับรองพร้อมเอกสารครบชุด บริษัทของคุณพร้อมเปิดกิจการ
+            และรับบริการหลังการจดทะเบียนต่อได้ทันที
+          </p>
+          <span class="process-step-duration">วันที่ 3 — พร้อมใช้งาน!</span>
+        </div>
+      </div>
+    </div>
+    <img
+      src="https://picsum.photos/seed/business-documents-signing/1200/500"
+      alt="กระบวนการจดทะเบียน"
+      class="process-image reveal"
+      loading="lazy"
+    />
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <span class="eyebrow">แพ็กเกจราคา</span>
+      <span class="gold-line gold-line--center"></span>
+      <h2 class="pricing-title">โปร่งใส ไม่มี<br>ค่าใช้จ่ายซ่อนเร้น</h2>
+      <p class="pricing-sub">เลือกแพ็กเกจที่เหมาะกับธุรกิจของคุณ ปรึกษาฟรีก่อนตัดสินใจ</p>
+    </div>
+    <div class="pricing-grid reveal">
+
+      <!-- Starter -->
+      <div class="pricing-card">
+        <span class="pricing-plan">Starter</span>
+        <div class="pricing-price">
+          <span class="pricing-price-num">4,900</span>
+          <span class="pricing-price-unit">บาท</span>
+        </div>
+        <p class="pricing-desc">เหมาะสำหรับธุรกิจขนาดเล็กที่เพิ่งเริ่มต้น</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            จดทะเบียนบริษัทจำกัด
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            หนังสือรับรองบริษัท
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            หนังสือบริคณห์สนธิ
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ดำเนินการ 3 วันทำการ
+          </li>
+        </ul>
+        <a href="#contact" class="btn-pricing btn-pricing--outline">เลือกแพ็กเกจนี้</a>
+      </div>
+
+      <!-- Business (Featured) -->
+      <div class="pricing-card pricing-card--featured">
+        <span class="pricing-badge">แนะนำ</span>
+        <span class="pricing-plan">Business</span>
+        <div class="pricing-price">
+          <span class="pricing-price-num">8,900</span>
+          <span class="pricing-price-unit">บาท</span>
+        </div>
+        <p class="pricing-desc">แพ็กเกจยอดนิยม ครบทุกสิ่งที่ธุรกิจต้องการ</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ทุกอย่างใน Starter
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            จดทะเบียน VAT กับสรรพากร
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            สมุดบัญชีและตราประทับ
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ช่วยเปิดบัญชีธนาคาร
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ปรึกษาบัญชี 3 เดือน
+          </li>
+        </ul>
+        <a href="#contact" class="btn-pricing btn-pricing--gold">เริ่มต้นเลย</a>
+      </div>
+
+      <!-- Enterprise -->
+      <div class="pricing-card">
+        <span class="pricing-plan">Enterprise</span>
+        <div class="pricing-price">
+          <span class="pricing-price-num">14,900</span>
+          <span class="pricing-price-unit">บาท</span>
+        </div>
+        <p class="pricing-desc">สำหรับธุรกิจขนาดใหญ่หรือมีความต้องการพิเศษ</p>
+        <div class="pricing-divider"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ทุกอย่างใน Business
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            บัญชีรายเดือน 6 เดือนแรก
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ขึ้นทะเบียนประกันสังคม
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ที่ปรึกษาส่วนตัว (Dedicated)
+          </li>
+          <li class="pricing-feature">
+            <span class="pricing-check"><svg width="8" height="8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span>
+            ใบอนุญาตธุรกิจพิเศษ (ถ้ามี)
+          </li>
+        </ul>
+        <a href="#contact" class="btn-pricing btn-pricing--outline">ติดต่อเพื่อปรึกษา</a>
+      </div>
+
+    </div>
+    <p style="text-align:center; margin-top: var(--space-l); color: rgba(255,255,255,0.3); font-size: 0.8rem; letter-spacing: 0.04em;">
+      ราคาไม่รวมค่าธรรมเนียมราชการ · สอบถามแพ็กเกจพิเศษสำหรับลูกค้าต่างชาติ
+    </p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials" id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <span class="eyebrow">เสียงจากลูกค้า</span>
+      <span class="gold-line"></span>
+      <h2 class="testimonials-title">ลูกค้ากว่า 3,500 ราย<br>ไว้วางใจเรา</h2>
+    </div>
+    <div class="testimonials-grid reveal">
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-quote-icon">"</span>
+        <p class="testimonial-text">
+          ใช้บริการจดทะเบียนบริษัทครั้งแรก ไม่รู้เรื่องเลย แต่ทีมงานอธิบายทุกอย่างได้ชัดเจนมาก
+          เสร็จใน 2 วันทำการ เร็วกว่าที่คิดมาก แนะนำเลย
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ส</div>
+          <div class="testimonial-author-info">
+            <span class="testimonial-name">สมชาย วงศ์พัฒน์</span>
+            <span class="testimonial-role">เจ้าของ บริษัท วงศ์พัฒน์ เทรดดิ้ง จำกัด</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-quote-icon">"</span>
+        <p class="testimonial-text">
+          เคยลองทำเองแล้วเอกสารผิดพลาด เสียทั้งเวลาและเงิน พอมาใช้บริการที่นี่
+          ราคาสมเหตุสมผล และทีมงานดูแลดีมากตั้งแต่ต้นจนจบ
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">น</div>
+          <div class="testimonial-author-info">
+            <span class="testimonial-name">นภาพร สุขสันติ์</span>
+            <span class="testimonial-role">กรรมการ บริษัท นภาพร คอนซัลติ้ง จำกัด</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="testimonial-card">
+        <div class="testimonial-stars">★★★★★</div>
+        <span class="testimonial-quote-icon">"</span>
+        <p class="testimonial-text">
+          ตอนนี้ใช้บริการบัญชีรายเดือนด้วย สบายใจมากขึ้น ไม่ต้องเป็นห่วงเรื่องภาษี
+          ทีมงานแจ้งเตือนครบทุกอย่างตรงเวลา คุ้มค่ามากสำหรับธุรกิจขนาดกลาง
+        </p>
+        <div class="testimonial-author">
+          <div class="testimonial-avatar">ป</div>
+          <div class="testimonial-author-info">
+            <span class="testimonial-name">ปิยะ ทรัพย์มงคล</span>
+            <span class="testimonial-role">CEO, บริษัท ทรัพย์มงคล อินเตอร์ จำกัด</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="container--narrow">
+    <div class="faq-header reveal">
+      <span class="eyebrow">คำถามที่พบบ่อย</span>
+      <span class="gold-line"></span>
+      <h2 class="faq-title">ข้อสงสัยของคุณ<br>เราตอบได้ทุกข้อ</h2>
+    </div>
+    <ul class="faq-list reveal" id="faqList">
+      <li class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          ต้องใช้เอกสารอะไรบ้างในการจดทะเบียนบริษัท?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            ต้องใช้สำเนาบัตรประชาชนของผู้ก่อการทุกคน (อย่างน้อย 3 คน) สำเนาบัตรประชาชนของกรรมการ
+            และแผนที่ตั้งสำนักงาน พร้อมรูปถ่ายด้านหน้าสำนักงาน เท่านั้น
+            ทีมงานจะจัดเตรียมและกรอกข้อมูลเอกสารทั้งหมดให้
+          </div>
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          ทุนจดทะเบียนขั้นต่ำควรเป็นเท่าไหร่?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            สำหรับบริษัทจำกัดทั่วไป กฎหมายไม่ได้กำหนดทุนจดทะเบียนขั้นต่ำ
+            แต่ที่นิยมคือ 1 ล้านบาท หรือ 2 ล้านบาทขึ้นไป หากต้องการขอวีซ่าทำงานสำหรับชาวต่างชาติ
+            ทีมงานจะแนะนำทุนจดทะเบียนที่เหมาะสมกับธุรกิจของคุณในการปรึกษาเบื้องต้น
+          </div>
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          ถ้าที่อยู่บริษัทไม่ใช่ออฟฟิศจริงได้ไหม?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            ได้ครับ สามารถใช้ที่อยู่บ้านพักหรือ Co-Working Space เป็นที่ตั้งสำนักงานได้
+            หรือหากต้องการที่อยู่เชิงพาณิชย์ เราสามารถแนะนำบริการให้เช่าที่อยู่บริษัท (Virtual Office)
+            ราคาเริ่มต้น 800 บาท/เดือนได้อีกด้วย
+          </div>
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          ชาวต่างชาติสามารถจดทะเบียนบริษัทในไทยได้ไหม?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            ได้ แต่ต้องอยู่ภายใต้ข้อกำหนดของพระราชบัญญัติการประกอบธุรกิจของคนต่างด้าว (FBA)
+            โดยทั่วไปชาวต่างชาติถือหุ้นได้ไม่เกิน 49% สำหรับธุรกิจในบัญชีสาม
+            แต่บางประเภทธุรกิจสามารถขอ Foreign Business License (FBL) เพื่อถือหุ้นได้ 100%
+            ทีมงานพร้อมให้คำปรึกษาเฉพาะกรณีของคุณ
+          </div>
+        </div>
+      </li>
+      <li class="faq-item">
+        <button class="faq-question" aria-expanded="false">
+          หลังจดทะเบียนแล้ว ต้องทำอะไรบ้างภายใน 30 วัน?
+          <span class="faq-icon">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </span>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            สิ่งที่ควรดำเนินการหลังจดทะเบียน ได้แก่ เปิดบัญชีธนาคารในนามบริษัท
+            จดทะเบียนภาษีมูลค่าเพิ่ม (VAT) หากคาดว่ารายได้จะเกิน 1.8 ล้านบาท/ปี
+            และขึ้นทะเบียนนายจ้างกับประกันสังคม (ถ้ามีพนักงาน) เราช่วยดำเนินการทุกขั้นตอนเหล่านี้ด้วย
+          </div>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <div class="cta-inner">
+      <span class="cta-kicker">พร้อมเริ่มต้นแล้วหรือยัง?</span>
+      <h2 class="cta-headline">ก้าวแรกสู่<br><em>ธุรกิจของคุณ</em><br>เริ่มที่นี่</h2>
+      <p class="cta-body">
+        ปล่อยให้เราดูแลงานเอกสารที่ยุ่งยาก
+        คุณโฟกัสกับสิ่งที่สำคัญที่สุด — ธุรกิจของคุณ
+      </p>
+      <form class="cta-form" onsubmit="handleFormSubmit(event)" novalidate>
+        <input
+          type="tel"
+          class="cta-input"
+          placeholder="เบอร์โทรศัพท์ของคุณ"
+          aria-label="เบอร์โทรศัพท์"
+          pattern="[0-9]{9,10}"
+        />
+        <button type="submit" class="btn-primary">
+          ขอรับคำปรึกษาฟรี
+        </button>
+      </form>
+      <p class="cta-note">หรือโทร <strong style="color: rgba(255,255,255,0.6);">02-XXX-XXXX</strong> · เปิดทำการจันทร์–เสาร์ 9:00–18:00 น.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <!-- Brand -->
+      <div>
+        <span class="footer-brand-name">จดทะเบียนบริษัท</span>
+        <span class="footer-brand-sub">Professional Services</span>
+        <p class="footer-tagline">
+          บริการจดทะเบียนธุรกิจและงานด้านกฎหมายครบวงจร
+          ดำเนินการโดยทีมผู้เชี่ยวชาญที่มีประสบการณ์มากกว่า 10 ปี
+        </p>
+        <div class="footer-contact">
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.68 13.6 19.79 19.79 0 0 1 1.6 4.9 2 2 0 0 1 3.54 2.72h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 10.1a16 16 0 0 0 6 6l.88-.88a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 21.35 17.35z"/></svg>
+            02-XXX-XXXX
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            info@thaibizsolution.com
+          </div>
+          <div class="footer-contact-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            กรุงเทพมหานคร, ประเทศไทย
+          </div>
+        </div>
+      </div>
+      <!-- Services -->
+      <div>
+        <span class="footer-col-title">บริการ</span>
+        <ul class="footer-links">
+          <li><a href="#services">จดทะเบียนบริษัท</a></li>
+          <li><a href="#services">จดทะเบียน VAT</a></li>
+          <li><a href="#services">บัญชีรายเดือน</a></li>
+          <li><a href="#services">ทะเบียนพนักงาน</a></li>
+          <li><a href="#services">ใบอนุญาตธุรกิจ</a></li>
+          <li><a href="#services">ยื่นภาษีประจำปี</a></li>
+        </ul>
+      </div>
+      <!-- Info -->
+      <div>
+        <span class="footer-col-title">ข้อมูล</span>
+        <ul class="footer-links">
+          <li><a href="#about">เกี่ยวกับเรา</a></li>
+          <li><a href="#process">ขั้นตอนการทำงาน</a></li>
+          <li><a href="#pricing">ราคาและแพ็กเกจ</a></li>
+          <li><a href="#testimonials">รีวิวลูกค้า</a></li>
+          <li><a href="#faq">คำถามที่พบบ่อย</a></li>
+          <li><a href="#contact">ติดต่อเรา</a></li>
+        </ul>
+      </div>
+      <!-- Resources -->
+      <div>
+        <span class="footer-col-title">แหล่งข้อมูล</span>
+        <ul class="footer-links">
+          <li><a href="#">บทความ</a></li>
+          <li><a href="#">คู่มือจดทะเบียน</a></li>
+          <li><a href="#">กฎหมายธุรกิจ</a></li>
+          <li><a href="#">แบบฟอร์มดาวน์โหลด</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 บริษัท ไทยบิซ โซลูชัน จำกัด · สงวนลิขสิทธิ์ทุกประการ</p>
+      <nav class="footer-legal" aria-label="ลิงก์กฎหมาย">
+        <a href="#">นโยบายความเป็นส่วนตัว</a>
+        <a href="#">เงื่อนไขการใช้งาน</a>
+      </nav>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ===== NAV SCROLL STATE =====
+  const nav = document.getElementById('mainNav');
+  const onScroll = () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // ===== MOBILE NAV =====
+  const navToggle = document.getElementById('navToggle');
+  const navLinks  = document.getElementById('navLinks');
+  navToggle.addEventListener('click', () => {
+    const open = navLinks.classList.toggle('open');
+    navToggle.classList.toggle('open', open);
+    navToggle.setAttribute('aria-expanded', open);
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  navLinks.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      navToggle.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+      document.body.style.overflow = '';
+    });
+  });
+
+  // ===== SCROLL REVEAL =====
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+  revealEls.forEach(el => observer.observe(el));
+
+  // ===== FAQ ACCORDION =====
+  const faqList = document.getElementById('faqList');
+  faqList.addEventListener('click', e => {
+    const btn = e.target.closest('.faq-question');
+    if (!btn) return;
+    const item   = btn.closest('.faq-item');
+    const answer = item.querySelector('.faq-answer');
+    const isOpen = item.classList.contains('open');
+
+    // Close all
+    faqList.querySelectorAll('.faq-item.open').forEach(openItem => {
+      openItem.classList.remove('open');
+      openItem.querySelector('.faq-answer').style.maxHeight = null;
+      openItem.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+    });
+
+    if (!isOpen) {
+      item.classList.add('open');
+      answer.style.maxHeight = answer.scrollHeight + 'px';
+      btn.setAttribute('aria-expanded', 'true');
+    }
+  });
+
+  // ===== FORM SUBMIT =====
+  function handleFormSubmit(e) {
+    e.preventDefault();
+    const input = e.target.querySelector('input');
+    const val   = input.value.trim();
+    if (!val || val.length < 9) {
+      input.style.borderColor = '#e05c5c';
+      input.focus();
+      return;
+    }
+    const btn = e.target.querySelector('button');
+    btn.textContent = 'ส่งแล้ว! รอรับสายจากเรา';
+    btn.style.background = '#4caf50';
+    input.value = '';
+    input.disabled = true;
+    btn.disabled = true;
+  }
+</script>
+</body>
+</html>

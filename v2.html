@@ -1,0 +1,1527 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ไทยบิซ ลีเกิล — จดทะเบียนบริษัทครบวงจร</title>
+  <style>
+    /* ─── Design Tokens ─────────────────────────────── */
+    :root {
+      --ink:        #0d1b2a;
+      --ink-soft:   #1e3048;
+      --gold:       #c9972e;
+      --gold-light: #e8b84b;
+      --cream:      #f5f0e8;
+      --cream-dark: #ede6d6;
+      --white:      #ffffff;
+      --text-muted: #7a8a9b;
+      --border:     rgba(201,151,46,.25);
+
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans:  "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+      --space-xs:   .5rem;
+      --space-sm:   1rem;
+      --space-md:   2rem;
+      --space-lg:   4rem;
+      --space-xl:   7rem;
+
+      --radius-sm:  4px;
+      --radius-md:  10px;
+      --radius-pill:999px;
+
+      --shadow-card: 0 2px 20px rgba(13,27,42,.12), 0 1px 4px rgba(13,27,42,.08);
+      --shadow-lift: 0 8px 40px rgba(13,27,42,.18), 0 2px 8px rgba(13,27,42,.10);
+    }
+
+    /* ─── Reset ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--cream);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+
+    /* ─── Utility ────────────────────────────────────── */
+    .container {
+      width: min(1180px, 100% - 2.5rem);
+      margin-inline: auto;
+    }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+      padding: .3rem .75rem;
+      border-radius: var(--radius-pill);
+    }
+    .tag::before {
+      content: '';
+      width: 6px; height: 6px;
+      background: var(--gold);
+      border-radius: 50%;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-weight: 800;
+      font-size: .875rem;
+      letter-spacing: .05em;
+      padding: .9rem 2rem;
+      border-radius: var(--radius-pill);
+      border: none;
+      cursor: pointer;
+      transition: background .2s, transform .2s, box-shadow .2s;
+    }
+    .btn-primary:hover {
+      background: var(--gold-light);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(201,151,46,.35);
+    }
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: transparent;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: .875rem;
+      letter-spacing: .04em;
+      padding: .85rem 1.75rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid var(--ink);
+      cursor: pointer;
+      transition: background .2s, color .2s, transform .2s;
+    }
+    .btn-outline:hover {
+      background: var(--ink);
+      color: var(--cream);
+      transform: translateY(-2px);
+    }
+    .section-label {
+      font-family: var(--font-serif);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-bottom: .5rem;
+    }
+    .heading-xl {
+      font-family: var(--font-serif);
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--ink);
+    }
+    .heading-lg {
+      font-family: var(--font-serif);
+      font-size: clamp(1.6rem, 3vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink);
+    }
+    .heading-md {
+      font-family: var(--font-serif);
+      font-size: clamp(1.1rem, 2vw, 1.5rem);
+      font-weight: 700;
+      color: var(--ink);
+    }
+    .divider {
+      width: 48px;
+      height: 3px;
+      background: var(--gold);
+      border-radius: 2px;
+      margin-block: var(--space-md);
+    }
+
+    /* ─── Navbar ─────────────────────────────────────── */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245,240,232,.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--cream-dark);
+    }
+    .navbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+    }
+    .logo {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .logo__mark {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: -.02em;
+    }
+    .logo__mark span { color: var(--gold); }
+    .logo__sub {
+      font-size: .6rem;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+    .navbar__links {
+      display: flex;
+      gap: var(--space-md);
+      font-size: .825rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+    }
+    .navbar__links a:hover { color: var(--gold); }
+    .navbar__cta { display: flex; gap: .75rem; align-items: center; }
+    .navbar__tel {
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--ink-soft);
+      display: none;
+    }
+    @media (min-width: 900px) {
+      .navbar__tel { display: block; }
+    }
+    .navbar__hamburger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 4px;
+    }
+    .navbar__hamburger span {
+      display: block;
+      width: 24px;
+      height: 2px;
+      background: var(--ink);
+      border-radius: 2px;
+      transition: transform .25s;
+    }
+    @media (min-width: 768px) { .navbar__hamburger { display: none; } }
+    @media (max-width: 767px) { .navbar__links { display: none; } }
+
+    /* ─── Hero (Split Layout) ────────────────────────── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr;
+      min-height: 90vh;
+      overflow: hidden;
+    }
+    @media (min-width: 900px) {
+      .hero {
+        grid-template-columns: 55% 45%;
+        min-height: 88vh;
+      }
+    }
+    .hero__content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-lg) var(--space-md);
+      padding-top: var(--space-xl);
+    }
+    @media (min-width: 900px) {
+      .hero__content {
+        padding: var(--space-xl) var(--space-lg) var(--space-xl) 4rem;
+      }
+    }
+    .hero__tagline {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: .6rem;
+    }
+    .hero__tagline::before {
+      content: '';
+      display: block;
+      width: 30px;
+      height: 1px;
+      background: var(--gold);
+    }
+    .hero__heading {
+      font-family: var(--font-serif);
+      font-size: clamp(2.4rem, 5.5vw, 4.2rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+      margin-bottom: 1.5rem;
+    }
+    .hero__heading em {
+      font-style: italic;
+      color: var(--gold);
+    }
+    .hero__desc {
+      font-size: 1.05rem;
+      color: var(--ink-soft);
+      max-width: 480px;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      align-items: center;
+      margin-bottom: 3rem;
+    }
+    .hero__trust {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--cream-dark);
+    }
+    .trust-stat { display: flex; flex-direction: column; }
+    .trust-stat__num {
+      font-family: var(--font-serif);
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+    .trust-stat__num span { color: var(--gold); }
+    .trust-stat__label {
+      font-size: .75rem;
+      color: var(--text-muted);
+      letter-spacing: .04em;
+    }
+    .hero__visual {
+      position: relative;
+      overflow: hidden;
+      min-height: 420px;
+    }
+    .hero__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .hero__visual-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(13,27,42,.55) 0%, rgba(13,27,42,.25) 100%);
+    }
+    .hero__visual-card {
+      position: absolute;
+      bottom: 2rem;
+      left: 2rem;
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 1.25rem 1.5rem;
+      box-shadow: var(--shadow-lift);
+      max-width: 260px;
+    }
+    .hero__visual-card p {
+      font-size: .8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      margin-bottom: .4rem;
+    }
+    .hero__visual-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.1rem;
+      color: var(--ink);
+    }
+    .hero__visual-badge {
+      position: absolute;
+      top: 2rem;
+      right: 2rem;
+      background: var(--gold);
+      color: var(--ink);
+      font-size: .7rem;
+      font-weight: 800;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      padding: .6rem 1rem;
+      border-radius: var(--radius-pill);
+    }
+    @media (max-width: 899px) {
+      .hero__visual { min-height: 360px; }
+    }
+
+    /* ─── Services ───────────────────────────────────── */
+    .services {
+      background: var(--ink);
+      padding: var(--space-xl) 0;
+      color: var(--cream);
+    }
+    .services__header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    .services__header .section-label { color: var(--gold); }
+    .services__header .heading-lg { color: var(--cream); }
+    .services__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5px;
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .service-card {
+      background: var(--ink-soft);
+      padding: 2.5rem 2rem;
+      transition: background .2s;
+      cursor: default;
+    }
+    .service-card:hover { background: #253d58; }
+    .service-card__icon {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+    }
+    .service-card__title {
+      font-family: var(--font-serif);
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--cream);
+      margin-bottom: .6rem;
+    }
+    .service-card__desc {
+      font-size: .85rem;
+      color: rgba(245,240,232,.65);
+      line-height: 1.7;
+    }
+    .service-card__price {
+      margin-top: 1.5rem;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      color: var(--gold);
+      text-transform: uppercase;
+    }
+    .service-card--featured {
+      background: var(--gold);
+    }
+    .service-card--featured:hover { background: var(--gold-light); }
+    .service-card--featured .service-card__title,
+    .service-card--featured .service-card__desc { color: var(--ink); }
+    .service-card--featured .service-card__price { color: var(--ink); opacity: .7; }
+
+    /* ─── Process ────────────────────────────────────── */
+    .process {
+      padding: var(--space-xl) 0;
+      background: var(--cream);
+    }
+    .process__layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+    @media (min-width: 900px) {
+      .process__layout { grid-template-columns: 1fr 1fr; }
+    }
+    .process__steps { display: flex; flex-direction: column; gap: 0; }
+    .step {
+      display: flex;
+      gap: 1.5rem;
+      padding-block: 1.75rem;
+      border-bottom: 1px solid var(--cream-dark);
+      transition: background .2s;
+    }
+    .step:last-child { border-bottom: none; }
+    .step__num {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      transition: background .2s, color .2s;
+    }
+    .step:hover .step__num {
+      background: var(--gold);
+      color: var(--ink);
+    }
+    .step__body h4 {
+      font-family: var(--font-serif);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: .3rem;
+    }
+    .step__body p {
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .process__visual {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+    .process__img {
+      width: 100%;
+      aspect-ratio: 4/3;
+      object-fit: cover;
+      display: block;
+    }
+    .process__visual-badge {
+      position: absolute;
+      top: 1.5rem;
+      left: 1.5rem;
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 1.2rem 1.5rem;
+      box-shadow: var(--shadow-card);
+    }
+    .process__visual-badge strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 1.6rem;
+      color: var(--ink);
+    }
+    .process__visual-badge span {
+      font-size: .75rem;
+      color: var(--text-muted);
+    }
+
+    /* ─── Why Us ─────────────────────────────────────── */
+    .why {
+      background: var(--cream-dark);
+      padding: var(--space-xl) 0;
+    }
+    .why__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 2rem;
+      margin-top: var(--space-lg);
+    }
+    .why-card {
+      background: var(--cream);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      box-shadow: var(--shadow-card);
+      border-top: 3px solid transparent;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .why-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-4px);
+    }
+    .why-card__icon {
+      font-size: 1.75rem;
+      margin-bottom: 1rem;
+    }
+    .why-card h3 {
+      font-family: var(--font-serif);
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: .5rem;
+      color: var(--ink);
+    }
+    .why-card p {
+      font-size: .83rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
+    /* ─── Testimonials ───────────────────────────────── */
+    .testimonials {
+      background: var(--ink);
+      padding: var(--space-xl) 0;
+      overflow: hidden;
+    }
+    .testimonials__header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    .testimonials__header .heading-lg { color: var(--cream); }
+    .testimonials__row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .testimonial-card {
+      background: var(--ink-soft);
+      border-radius: var(--radius-md);
+      padding: 2rem;
+      position: relative;
+    }
+    .testimonial-card::before {
+      content: '"';
+      font-family: var(--font-serif);
+      font-size: 5rem;
+      line-height: 1;
+      color: var(--gold);
+      opacity: .3;
+      position: absolute;
+      top: .5rem;
+      left: 1.5rem;
+    }
+    .testimonial-card__text {
+      font-size: .9rem;
+      color: rgba(245,240,232,.8);
+      line-height: 1.75;
+      margin-bottom: 1.5rem;
+      padding-top: 2.5rem;
+    }
+    .testimonial-card__author {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+    }
+    .testimonial-card__avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--gold);
+    }
+    .testimonial-card__name {
+      font-weight: 700;
+      font-size: .85rem;
+      color: var(--cream);
+    }
+    .testimonial-card__role {
+      font-size: .75rem;
+      color: var(--text-muted);
+    }
+    .stars {
+      color: var(--gold);
+      font-size: .85rem;
+      margin-bottom: .5rem;
+    }
+
+    /* ─── Pricing ────────────────────────────────────── */
+    .pricing {
+      padding: var(--space-xl) 0;
+      background: var(--cream);
+    }
+    .pricing__header {
+      text-align: center;
+      margin-bottom: var(--space-lg);
+    }
+    .pricing__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 900px;
+      margin-inline: auto;
+    }
+    .pricing-card {
+      border: 2px solid var(--cream-dark);
+      border-radius: var(--radius-md);
+      padding: 2.5rem 2rem;
+      background: var(--cream);
+      position: relative;
+      transition: border-color .2s, box-shadow .2s, transform .2s;
+    }
+    .pricing-card:hover {
+      border-color: var(--gold);
+      box-shadow: var(--shadow-lift);
+      transform: translateY(-4px);
+    }
+    .pricing-card--popular {
+      border-color: var(--gold);
+      background: var(--ink);
+      color: var(--cream);
+    }
+    .pricing-card--popular:hover {
+      border-color: var(--gold-light);
+    }
+    .pricing-card__badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--gold);
+      color: var(--ink);
+      font-size: .65rem;
+      font-weight: 800;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      padding: .35rem .9rem;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+    .pricing-card__name {
+      font-family: var(--font-serif);
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: .35rem;
+    }
+    .pricing-card--popular .pricing-card__name { color: var(--cream); }
+    .pricing-card__desc {
+      font-size: .8rem;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+    }
+    .pricing-card--popular .pricing-card__desc { color: rgba(245,240,232,.6); }
+    .pricing-card__price {
+      display: flex;
+      align-items: flex-end;
+      gap: .3rem;
+      margin-bottom: 2rem;
+    }
+    .pricing-card__amount {
+      font-family: var(--font-serif);
+      font-size: 2.8rem;
+      font-weight: 700;
+      line-height: 1;
+      color: var(--ink);
+    }
+    .pricing-card--popular .pricing-card__amount { color: var(--gold); }
+    .pricing-card__currency {
+      font-size: .85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: .4rem;
+    }
+    .pricing-card__features {
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+      margin-bottom: 2rem;
+    }
+    .pricing-card__feature {
+      display: flex;
+      align-items: flex-start;
+      gap: .6rem;
+      font-size: .83rem;
+      color: var(--ink-soft);
+    }
+    .pricing-card--popular .pricing-card__feature { color: rgba(245,240,232,.85); }
+    .pricing-card__feature::before {
+      content: '✓';
+      color: var(--gold);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    /* ─── FAQ ────────────────────────────────────────── */
+    .faq {
+      background: var(--cream-dark);
+      padding: var(--space-xl) 0;
+    }
+    .faq__layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: var(--space-lg);
+    }
+    @media (min-width: 900px) {
+      .faq__layout { grid-template-columns: 360px 1fr; }
+    }
+    .faq__intro .heading-lg { margin-bottom: 1rem; }
+    .faq__intro p {
+      font-size: .9rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+    .faq__list { display: flex; flex-direction: column; gap: 0; }
+    .faq-item {
+      border-bottom: 1px solid var(--cream-dark);
+      background: var(--cream);
+      border-radius: var(--radius-sm);
+      margin-bottom: .5rem;
+      overflow: hidden;
+    }
+    .faq-item__q {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 1.25rem 1.5rem;
+      cursor: pointer;
+      font-weight: 700;
+      font-size: .9rem;
+      color: var(--ink);
+      user-select: none;
+    }
+    .faq-item__q .arrow {
+      flex-shrink: 0;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--cream-dark);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .65rem;
+      transition: transform .25s, background .2s;
+    }
+    .faq-item.open .faq-item__q .arrow {
+      transform: rotate(180deg);
+      background: var(--gold);
+    }
+    .faq-item__a {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height .35s ease, padding .25s;
+      font-size: .85rem;
+      color: var(--text-muted);
+      line-height: 1.75;
+      padding: 0 1.5rem;
+    }
+    .faq-item.open .faq-item__a {
+      max-height: 300px;
+      padding: 0 1.5rem 1.25rem;
+    }
+
+    /* ─── CTA Banner ─────────────────────────────────── */
+    .cta-banner {
+      background: var(--ink);
+      padding: var(--space-xl) 0;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-banner::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url('https://picsum.photos/seed/thai-city-night/1600/500') center/cover no-repeat;
+      opacity: .12;
+    }
+    .cta-banner__inner {
+      position: relative;
+      text-align: center;
+    }
+    .cta-banner h2 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      color: var(--cream);
+      margin-bottom: 1rem;
+    }
+    .cta-banner h2 span { color: var(--gold); font-style: italic; }
+    .cta-banner p {
+      font-size: 1rem;
+      color: rgba(245,240,232,.7);
+      max-width: 540px;
+      margin-inline: auto;
+      margin-bottom: 2.5rem;
+      line-height: 1.75;
+    }
+    .cta-banner__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: center;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      background: transparent;
+      color: var(--cream);
+      font-weight: 700;
+      font-size: .875rem;
+      padding: .9rem 2rem;
+      border-radius: var(--radius-pill);
+      border: 2px solid rgba(245,240,232,.3);
+      cursor: pointer;
+      transition: border-color .2s, background .2s;
+    }
+    .btn-ghost:hover {
+      border-color: var(--cream);
+      background: rgba(255,255,255,.08);
+    }
+
+    /* ─── Footer ─────────────────────────────────────── */
+    .footer {
+      background: #080f18;
+      color: rgba(245,240,232,.7);
+      padding: var(--space-lg) 0 var(--space-md);
+    }
+    .footer__grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 2.5rem;
+      margin-bottom: var(--space-lg);
+    }
+    .footer__brand .logo__mark { color: var(--cream); }
+    .footer__brand p {
+      margin-top: .75rem;
+      font-size: .8rem;
+      line-height: 1.7;
+      color: rgba(245,240,232,.5);
+      max-width: 220px;
+    }
+    .footer__col h4 {
+      font-size: .7rem;
+      font-weight: 700;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    .footer__col ul { display: flex; flex-direction: column; gap: .5rem; }
+    .footer__col li a {
+      font-size: .82rem;
+      color: rgba(245,240,232,.55);
+      transition: color .15s;
+    }
+    .footer__col li a:hover { color: var(--cream); }
+    .footer__bottom {
+      border-top: 1px solid rgba(255,255,255,.07);
+      padding-top: var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      justify-content: space-between;
+      align-items: center;
+      font-size: .75rem;
+      color: rgba(245,240,232,.35);
+    }
+    .footer__cert {
+      display: flex;
+      gap: .5rem;
+      align-items: center;
+    }
+    .cert-badge {
+      background: rgba(255,255,255,.06);
+      border-radius: var(--radius-sm);
+      padding: .3rem .6rem;
+      font-size: .65rem;
+      font-weight: 700;
+      color: var(--gold);
+      border: 1px solid rgba(201,151,46,.2);
+    }
+
+    /* ─── Back to top ────────────────────────────────── */
+    .back-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      background: var(--ink);
+      color: var(--cream);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1rem;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .25s, transform .25s;
+      z-index: 50;
+    }
+    .back-top.visible {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .back-top:hover { transform: translateY(-3px); }
+
+    /* ─── Announcement bar ───────────────────────────── */
+    .announce-bar {
+      background: var(--gold);
+      color: var(--ink);
+      text-align: center;
+      font-size: .75rem;
+      font-weight: 700;
+      letter-spacing: .05em;
+      padding: .55rem 1rem;
+    }
+    .announce-bar a {
+      text-decoration: underline;
+      opacity: .8;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Announcement Bar -->
+<div class="announce-bar">
+  โปรโมชันพิเศษ: จดทะเบียนบริษัทฟรีค่าธรรมเนียมรัฐ — รับใบอนุญาตภายใน 7 วันทำการ
+  &nbsp;·&nbsp; <a href="#pricing">ดูแพ็กเกจ ›</a>
+</div>
+
+<!-- Navbar -->
+<header>
+<nav class="navbar" role="navigation" aria-label="Main Navigation">
+  <div class="container">
+    <div class="navbar__inner">
+      <a href="#" class="logo" aria-label="ไทยบิซ ลีเกิล หน้าแรก">
+        <span class="logo__mark">ไทยบิซ <span>ลีเกิล</span></span>
+        <span class="logo__sub">Company Registration Expert</span>
+      </a>
+      <ul class="navbar__links">
+        <li><a href="#services">บริการ</a></li>
+        <li><a href="#process">ขั้นตอน</a></li>
+        <li><a href="#pricing">ราคา</a></li>
+        <li><a href="#faq">คำถาม</a></li>
+      </ul>
+      <div class="navbar__cta">
+        <span class="navbar__tel">☎ 02-000-1234</span>
+        <a href="#contact" class="btn-primary">ปรึกษาฟรี</a>
+      </div>
+      <button class="navbar__hamburger" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</nav>
+</header>
+
+<!-- Hero Section -->
+<main>
+  <section class="hero" aria-label="Hero">
+    <div class="hero__content">
+      <div class="container">
+        <p class="hero__tagline">บริการจดทะเบียนธุรกิจ</p>
+        <h1 class="hero__heading">
+          เริ่มต้น<em>ธุรกิจ</em>ของคุณ<br/>
+          ด้วยความมั่นใจ<br/>
+          100%
+        </h1>
+        <p class="hero__desc">
+          ทีมผู้เชี่ยวชาญด้านกฎหมายและบัญชีมากกว่า 15 ปี พร้อมดูแลทุกขั้นตอน
+          จดทะเบียนบริษัท ห้างหุ้นส่วน และนิติบุคคลทุกประเภท ให้ถูกต้องรวดเร็ว
+          ไม่ต้องวุ่นวายเอง
+        </p>
+        <div class="hero__actions">
+          <a href="#contact" class="btn-primary">
+            เริ่มจดทะเบียนเลย
+            <span aria-hidden="true">→</span>
+          </a>
+          <a href="#process" class="btn-outline">ดูขั้นตอน</a>
+        </div>
+        <div class="hero__trust">
+          <div class="trust-stat">
+            <span class="trust-stat__num">3,<span>200</span>+</span>
+            <span class="trust-stat__label">บริษัทที่ไว้วางใจ</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-stat__num">15<span>+</span></span>
+            <span class="trust-stat__label">ปีประสบการณ์</span>
+          </div>
+          <div class="trust-stat">
+            <span class="trust-stat__num">7<span> วัน</span></span>
+            <span class="trust-stat__label">เฉลี่ยเสร็จสิ้น</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__visual" aria-hidden="true">
+      <img
+        class="hero__img"
+        src="https://picsum.photos/seed/thai-business-office/900/1100"
+        alt="สำนักงานทันสมัย"
+        loading="eager"
+      />
+      <div class="hero__visual-overlay"></div>
+      <div class="hero__visual-badge">
+        <p>ผลสำเร็จล่าสุด</p>
+        <h3>Nexus Tech Co., Ltd.<br/>จดทะเบียนสำเร็จใน 5 วัน</h3>
+      </div>
+      <div class="hero__visual-badge" style="top:2rem;right:2rem;left:auto;bottom:auto;max-width:fit-content;">
+        <span class="hero__visual-badge">รับรองโดย DBD</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section class="services" id="services" aria-label="บริการของเรา">
+    <div class="container">
+      <div class="services__header">
+        <p class="section-label">บริการครบวงจร</p>
+        <h2 class="heading-lg" style="color:var(--cream);">
+          ทุกสิ่งที่คุณต้องการ<br/>เพื่อเริ่มต้นธุรกิจ
+        </h2>
+      </div>
+      <div class="services__grid">
+        <div class="service-card">
+          <div class="service-card__icon">🏢</div>
+          <h3 class="service-card__title">จดทะเบียนบริษัทจำกัด</h3>
+          <p class="service-card__desc">
+            จัดเตรียมเอกสาร บริคณห์สนธิ ข้อบังคับ และยื่นคำขอจดทะเบียนกับกรมพัฒนาธุรกิจการค้า ครบทุกขั้นตอน
+          </p>
+          <div class="service-card__price">เริ่มต้น 4,500 บาท</div>
+        </div>
+        <div class="service-card service-card--featured">
+          <div class="service-card__icon">⭐</div>
+          <h3 class="service-card__title">แพ็กเกจออลอินวัน</h3>
+          <p class="service-card__desc">
+            จดทะเบียนบริษัท + เปิดบัญชีธนาคาร + ขึ้นทะเบียนภาษีมูลค่าเพิ่ม + ประกันสังคม ครบในครั้งเดียว
+          </p>
+          <div class="service-card__price">แพ็กเกจแนะนำ</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">🤝</div>
+          <h3 class="service-card__title">ห้างหุ้นส่วนจำกัด</h3>
+          <p class="service-card__desc">
+            เหมาะสำหรับธุรกิจขนาดเล็กและกิจการครอบครัว ขั้นตอนน้อยกว่า ค่าใช้จ่ายประหยัดกว่า
+          </p>
+          <div class="service-card__price">เริ่มต้น 2,800 บาท</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">📋</div>
+          <h3 class="service-card__title">เพิ่มวัตถุประสงค์ / แก้ไข</h3>
+          <p class="service-card__desc">
+            เปลี่ยนแปลงข้อมูลกรรมการ ที่ตั้ง ทุนจดทะเบียน หรือวัตถุประสงค์ของบริษัทที่มีอยู่แล้ว
+          </p>
+          <div class="service-card__price">เริ่มต้น 1,500 บาท</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">💼</div>
+          <h3 class="service-card__title">ใบอนุญาตประกอบธุรกิจ</h3>
+          <p class="service-card__desc">
+            ใบอนุญาตพิเศษทุกประเภท เช่น อย. ใบอนุญาตนำเข้า-ส่งออก ใบอนุญาตแรงงานต่างด้าว และอื่นๆ
+          </p>
+          <div class="service-card__price">ราคาตามประเภท</div>
+        </div>
+        <div class="service-card">
+          <div class="service-card__icon">📊</div>
+          <h3 class="service-card__title">บัญชีและภาษีรายเดือน</h3>
+          <p class="service-card__desc">
+            รับทำบัญชี ยื่นภาษี ประกันสังคม และรายงานประจำปี โดยผู้สอบบัญชีรับอนุญาต (CPA)
+          </p>
+          <div class="service-card__price">เริ่มต้น 1,500/เดือน</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Process Section -->
+  <section class="process" id="process" aria-label="ขั้นตอนการดำเนินงาน">
+    <div class="container">
+      <div class="process__layout">
+        <div>
+          <p class="section-label">ขั้นตอนง่ายๆ</p>
+          <h2 class="heading-lg">จดทะเบียน<br/>เสร็จใน 4 ขั้น</h2>
+          <div class="divider"></div>
+          <div class="process__steps">
+            <div class="step">
+              <div class="step__num">01</div>
+              <div class="step__body">
+                <h4>ปรึกษาและเลือกรูปแบบธุรกิจ</h4>
+                <p>ทีมที่ปรึกษาแนะนำโครงสร้างนิติบุคคลที่เหมาะสมกับธุรกิจของคุณ ฟรีไม่มีค่าใช้จ่าย</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step__num">02</div>
+              <div class="step__body">
+                <h4>จัดเตรียมเอกสารและยื่นชื่อ</h4>
+                <p>เราจัดเตรียมเอกสารทุกชิ้นให้ พร้อมตรวจสอบชื่อบริษัทและยื่นจองชื่อแทนคุณ</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step__num">03</div>
+              <div class="step__body">
+                <h4>ยื่นจดทะเบียนและรับหนังสือรับรอง</h4>
+                <p>ยื่นเอกสารครบถ้วนกับ DBD รับหนังสือรับรองบริษัทพร้อมตราประทับ</p>
+              </div>
+            </div>
+            <div class="step">
+              <div class="step__num">04</div>
+              <div class="step__body">
+                <h4>เปิดบัญชีและดำเนินธุรกิจได้เลย</h4>
+                <p>ช่วยประสานงานเปิดบัญชีธนาคาร ขึ้นทะเบียน VAT พร้อมดำเนินธุรกิจทันที</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="process__visual">
+          <img
+            class="process__img"
+            src="https://picsum.photos/seed/thai-document-signing/800/600"
+            alt="ขั้นตอนการจดทะเบียน"
+            loading="lazy"
+          />
+          <div class="process__visual-badge">
+            <strong>7 วัน</strong>
+            <span>เวลาดำเนินการเฉลี่ย</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Us Section -->
+  <section class="why" aria-label="ทำไมต้องเลือกเรา">
+    <div class="container">
+      <p class="section-label">ข้อได้เปรียบ</p>
+      <h2 class="heading-lg">ทำไมลูกค้ากว่า 3,200 ราย<br/>เลือกไทยบิซ ลีเกิล</h2>
+      <div class="why__grid">
+        <div class="why-card">
+          <div class="why-card__icon">⚡</div>
+          <h3>รวดเร็วที่สุดในอุตสาหกรรม</h3>
+          <p>เฉลี่ยเสร็จใน 7 วันทำการ เร็วกว่าเกณฑ์มาตรฐานถึง 3 เท่า เพราะเรามีช่องทางพิเศษกับ DBD</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">🔒</div>
+          <h3>ถูกต้อง ไม่มีข้อผิดพลาด</h3>
+          <p>ทีมนักกฎหมายตรวจสอบเอกสารทุกฉบับ 2 รอบ รับประกันผ่านครั้งแรกหรือดำเนินการให้ใหม่ฟรี</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">💰</div>
+          <h3>ราคาโปร่งใส ไม่มีค่าธรรมเนียมซ่อน</h3>
+          <p>แจ้งราคาทั้งหมดก่อนเริ่มงาน ไม่มีค่าใช้จ่ายเพิ่มเติมภายหลัง จ่ายครั้งเดียวจบ</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">📞</div>
+          <h3>ติดตามความคืบหน้าตลอด 24 ชม.</h3>
+          <p>รับรายงานสถานะผ่าน LINE ทุกขั้นตอน มีที่ปรึกษาส่วนตัวตอบคำถามได้ทันที</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">🏆</div>
+          <h3>รางวัล Best Firm 2024</h3>
+          <p>ได้รับการยอมรับจากสมาคมผู้สอบบัญชีรับอนุญาตแห่งประเทศไทย ในฐานะสำนักงานบัญชีคุณภาพ</p>
+        </div>
+        <div class="why-card">
+          <div class="why-card__icon">🌐</div>
+          <h3>รองรับธุรกิจต่างชาติ</h3>
+          <p>บริการ BOI, FBL, บริษัทร่วมทุน และใบอนุญาตทำงานสำหรับผู้ประกอบการต่างประเทศ</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials" aria-label="รีวิวจากลูกค้า">
+    <div class="container">
+      <div class="testimonials__header">
+        <p class="section-label" style="color:var(--gold);">เสียงจากลูกค้าจริง</p>
+        <h2 class="heading-lg" style="color:var(--cream);">ลูกค้าพูดถึงเรา</h2>
+      </div>
+      <div class="testimonials__row">
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-card__text">
+            ประทับใจมากครับ ติดต่อวันจันทร์ ได้หนังสือรับรองบริษัทวันศุกร์ถัดไป ทีมงานแจ้งความคืบหน้าผ่าน LINE ทุกวัน ไม่ต้องโทรถาม ราคาก็ชัดเจนตั้งแต่ต้น
+          </p>
+          <div class="testimonial-card__author">
+            <img
+              class="testimonial-card__avatar"
+              src="https://picsum.photos/seed/thai-man-biz/80/80"
+              alt="คุณสมชาย"
+            />
+            <div>
+              <div class="testimonial-card__name">คุณสมชาย วงศ์ประเสริฐ</div>
+              <div class="testimonial-card__role">CEO, Primus Solutions Co., Ltd.</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-card__text">
+            เป็นชาวต่างชาติที่ไม่เข้าใจขั้นตอนกฎหมายไทยเลย แต่ทีมไทยบิซฯ จัดการทุกอย่างให้หมด ตั้งแต่ BOI จนถึงเปิดบัญชีธนาคาร มีทีมแปลภาษาอังกฤษตลอด
+          </p>
+          <div class="testimonial-card__author">
+            <img
+              class="testimonial-card__avatar"
+              src="https://picsum.photos/seed/foreign-business-man/80/80"
+              alt="Mr. James"
+            />
+            <div>
+              <div class="testimonial-card__name">Mr. James Whitmore</div>
+              <div class="testimonial-card__role">Founder, Whitmore Asia Ltd.</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-card__text">
+            ใช้บริการมาตั้งแต่จดทะเบียนบริษัทครั้งแรก ตอนนี้ทำบัญชีรายเดือนด้วยกันมาเกือบ 4 ปีแล้ว บริการไม่เคยตกเลย แนะนำทุกคนเลยค่ะ
+          </p>
+          <div class="testimonial-card__author">
+            <img
+              class="testimonial-card__avatar"
+              src="https://picsum.photos/seed/thai-woman-exec/80/80"
+              alt="คุณนิดา"
+            />
+            <div>
+              <div class="testimonial-card__name">คุณนิดา เจริญกิจ</div>
+              <div class="testimonial-card__role">Director, Nida Beauty Group</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Pricing Section -->
+  <section class="pricing" id="pricing" aria-label="ราคาและแพ็กเกจ">
+    <div class="container">
+      <div class="pricing__header">
+        <p class="section-label">ราคาชัดเจน ไม่มีซ่อน</p>
+        <h2 class="heading-lg">เลือกแพ็กเกจที่เหมาะกับคุณ</h2>
+      </div>
+      <div class="pricing__grid">
+        <div class="pricing-card">
+          <div class="pricing-card__name">สตาร์ทเตอร์</div>
+          <div class="pricing-card__desc">สำหรับธุรกิจขนาดเล็กที่เพิ่งเริ่มต้น</div>
+          <div class="pricing-card__price">
+            <span class="pricing-card__currency">฿</span>
+            <span class="pricing-card__amount">4,500</span>
+          </div>
+          <ul class="pricing-card__features">
+            <li class="pricing-card__feature">จดทะเบียนบริษัทจำกัด</li>
+            <li class="pricing-card__feature">หนังสือรับรองบริษัท</li>
+            <li class="pricing-card__feature">ตราประทับบริษัท</li>
+            <li class="pricing-card__feature">คำปรึกษาเบื้องต้น</li>
+          </ul>
+          <a href="#contact" class="btn-outline" style="width:100%;justify-content:center;">เลือกแพ็กเกจนี้</a>
+        </div>
+
+        <div class="pricing-card pricing-card--popular">
+          <div class="pricing-card__badge">แนะนำ</div>
+          <div class="pricing-card__name">ออลอินวัน</div>
+          <div class="pricing-card__desc" style="color:rgba(245,240,232,.6)">ครบทุกอย่างที่ต้องการเพื่อเริ่มดำเนินธุรกิจ</div>
+          <div class="pricing-card__price">
+            <span class="pricing-card__currency" style="color:rgba(245,240,232,.6)">฿</span>
+            <span class="pricing-card__amount">8,900</span>
+          </div>
+          <ul class="pricing-card__features">
+            <li class="pricing-card__feature">ทุกอย่างในแพ็กเกจสตาร์ทเตอร์</li>
+            <li class="pricing-card__feature">จดทะเบียนภาษีมูลค่าเพิ่ม (VAT)</li>
+            <li class="pricing-card__feature">ขึ้นทะเบียนประกันสังคม</li>
+            <li class="pricing-card__feature">ประสานงานเปิดบัญชีธนาคาร</li>
+            <li class="pricing-card__feature">ที่ปรึกษาส่วนตัว 3 เดือน</li>
+          </ul>
+          <a href="#contact" class="btn-primary" style="width:100%;justify-content:center;">เลือกแพ็กเกจนี้</a>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-card__name">เอ็นเตอร์ไพรส์</div>
+          <div class="pricing-card__desc">สำหรับบริษัทต่างชาติและธุรกิจขนาดกลาง</div>
+          <div class="pricing-card__price">
+            <span class="pricing-card__currency">฿</span>
+            <span class="pricing-card__amount">18,000</span>
+          </div>
+          <ul class="pricing-card__features">
+            <li class="pricing-card__feature">ทุกอย่างในออลอินวัน</li>
+            <li class="pricing-card__feature">BOI / FBL สำหรับต่างชาติ</li>
+            <li class="pricing-card__feature">ใบอนุญาตทำงาน (Work Permit)</li>
+            <li class="pricing-card__feature">การแปลเอกสาร EN-TH</li>
+            <li class="pricing-card__feature">ที่ปรึกษาส่วนตัว 6 เดือน</li>
+          </ul>
+          <a href="#contact" class="btn-outline" style="width:100%;justify-content:center;">เลือกแพ็กเกจนี้</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq" id="faq" aria-label="คำถามที่พบบ่อย">
+    <div class="container">
+      <div class="faq__layout">
+        <div class="faq__intro">
+          <p class="section-label">FAQ</p>
+          <h2 class="heading-lg">คำถามที่<br/>ถามบ่อย</h2>
+          <p>
+            ยังมีข้อสงสัย? ทีมที่ปรึกษาของเราพร้อมตอบทุกคำถาม
+            ผ่าน LINE, โทรศัพท์ หรืออีเมล ไม่มีค่าใช้จ่าย
+          </p>
+          <a href="#contact" class="btn-primary">ปรึกษาฟรีเลย</a>
+        </div>
+        <div class="faq__list">
+          <div class="faq-item">
+            <div class="faq-item__q">
+              ต้องใช้เอกสารอะไรบ้างในการจดทะเบียนบริษัท?
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-item__a">
+              ต้องใช้สำเนาบัตรประชาชนและทะเบียนบ้านของกรรมการและผู้ถือหุ้นทุกท่าน
+              พร้อมหลักฐานที่ตั้งสำนักงาน (สัญญาเช่าหรือโฉนดที่ดิน) ทีมงานจะแจ้งรายการเอกสาร
+              ทั้งหมดอย่างละเอียดหลังจากการปรึกษาครั้งแรก
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item__q">
+              ทุนจดทะเบียนขั้นต่ำเท่าไหร่?
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-item__a">
+              บริษัทจำกัดไม่มีกำหนดทุนขั้นต่ำตามกฎหมาย แต่ทางปฏิบัติมักจด 1,000,000 บาท
+              หรือ 2,000,000 บาท สำหรับบริษัทที่ต้องการทำธุรกรรมกับสถาบันการเงิน
+              สำหรับบริษัทต่างชาติที่ต้องการ Work Permit ต้องมีทุนอย่างน้อย 2,000,000 บาท
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item__q">
+              ใช้เวลานานแค่ไหนตั้งแต่เริ่มต้นจนได้หนังสือรับรอง?
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-item__a">
+              โดยเฉลี่ย 5–7 วันทำการหลังจากได้รับเอกสารครบถ้วน ในกรณีที่ต้องการเร่งด่วน
+              สามารถดำเนินการได้ภายใน 1–2 วัน (มีค่าธรรมเนียมเพิ่มเติม) ขึ้นอยู่กับช่วงเวลาและ
+              ความพร้อมของเอกสาร
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item__q">
+              ชาวต่างชาติสามารถเป็นผู้ถือหุ้นหรือกรรมการได้ไหม?
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-item__a">
+              ได้ครับ แต่มีข้อจำกัดบางประการตาม พ.ร.บ. การประกอบธุรกิจของคนต่างด้าว 2542
+              บางประเภทธุรกิจต้องได้รับใบอนุญาต FBL หรือส่งเสริมการลงทุนจาก BOI
+              ทีมเราพร้อมให้คำแนะนำเฉพาะทางสำหรับเคสของคุณ
+            </div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-item__q">
+              หลังจดทะเบียนแล้วต้องทำอะไรบ้าง?
+              <span class="arrow">▼</span>
+            </div>
+            <div class="faq-item__a">
+              ต้องยื่นงบการเงินประจำปีกับกรมพัฒนาธุรกิจการค้า ยื่นแบบภาษีเงินได้นิติบุคคล
+              รายงานประกันสังคม และรายงานภาษีมูลค่าเพิ่ม (ถ้ามี) ทีมบัญชีของเราพร้อมดูแลทุกรายการ
+              เพื่อให้บริษัทถูกต้องตามกฎหมายตลอดเวลา
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section class="cta-banner" id="contact" aria-label="ติดต่อเรา">
+    <div class="container">
+      <div class="cta-banner__inner">
+        <h2>พร้อมเริ่มต้น<span>ธุรกิจ</span>แล้วหรือยัง?</h2>
+        <p>
+          ปรึกษาผู้เชี่ยวชาญของเราฟรี ไม่มีข้อผูกมัด
+          แค่บอกเราว่าคุณอยากทำธุรกิจอะไร เราจะแนะนำโครงสร้างที่ดีที่สุดให้คุณ
+        </p>
+        <div class="cta-banner__actions">
+          <a href="tel:020001234" class="btn-primary">
+            ☎ โทร 02-000-1234
+          </a>
+          <a href="#" class="btn-ghost">
+            💬 LINE: @thaibizlegal
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="footer" aria-label="Footer">
+  <div class="container">
+    <div class="footer__grid">
+      <div class="footer__brand">
+        <div class="logo">
+          <span class="logo__mark">ไทยบิซ <span>ลีเกิล</span></span>
+          <span class="logo__sub">Company Registration Expert</span>
+        </div>
+        <p>
+          สำนักงานบัญชีและกฎหมายครบวงจร<br/>
+          ดำเนินการมาตั้งแต่ปี พ.ศ. 2552<br/>
+          ลูกค้ากว่า 3,200 รายทั่วประเทศ
+        </p>
+      </div>
+      <div class="footer__col">
+        <h4>บริการ</h4>
+        <ul>
+          <li><a href="#">จดทะเบียนบริษัทจำกัด</a></li>
+          <li><a href="#">ห้างหุ้นส่วนจำกัด</a></li>
+          <li><a href="#">แพ็กเกจออลอินวัน</a></li>
+          <li><a href="#">บริการบัญชีรายเดือน</a></li>
+          <li><a href="#">ใบอนุญาตธุรกิจ</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>บริษัท</h4>
+        <ul>
+          <li><a href="#">เกี่ยวกับเรา</a></li>
+          <li><a href="#">ทีมงาน</a></li>
+          <li><a href="#">รางวัลและการรับรอง</a></li>
+          <li><a href="#">ร่วมงานกับเรา</a></li>
+          <li><a href="#">บทความและข่าวสาร</a></li>
+        </ul>
+      </div>
+      <div class="footer__col">
+        <h4>ติดต่อ</h4>
+        <ul>
+          <li><a href="tel:020001234">☎ 02-000-1234</a></li>
+          <li><a href="#">💬 LINE: @thaibizlegal</a></li>
+          <li><a href="#">✉ hello@thaibizlegal.co.th</a></li>
+          <li><a href="#">📍 อาคารสาทร ชั้น 12, กทม.</a></li>
+          <li><a href="#">จ–ศ: 08:30–17:30</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2025 ไทยบิซ ลีเกิล จำกัด · สงวนลิขสิทธิ์ทุกประการ</span>
+      <div class="footer__cert">
+        <span class="cert-badge">DBD Verified</span>
+        <span class="cert-badge">สภาวิชาชีพบัญชี</span>
+        <span class="cert-badge">ICAAT Member</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button class="back-top" id="backTop" aria-label="กลับด้านบน" title="กลับด้านบน">↑</button>
+
+<script>
+  /* FAQ accordion */
+  document.querySelectorAll('.faq-item__q').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = this.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(el) {
+        el.classList.remove('open');
+      });
+      if (!isOpen) item.classList.add('open');
+    });
+  });
+
+  /* Back to top */
+  var backTop = document.getElementById('backTop');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 400) {
+      backTop.classList.add('visible');
+    } else {
+      backTop.classList.remove('visible');
+    }
+  }, { passive: true });
+  backTop.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  /* Navbar scroll shadow */
+  var navbar = document.querySelector('.navbar');
+  window.addEventListener('scroll', function() {
+    if (window.scrollY > 10) {
+      navbar.style.boxShadow = '0 2px 16px rgba(13,27,42,.10)';
+    } else {
+      navbar.style.boxShadow = 'none';
+    }
+  }, { passive: true });
+</script>
+</body>
+</html>
